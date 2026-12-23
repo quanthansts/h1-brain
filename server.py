@@ -6,8 +6,8 @@ import httpx
 from mcp.server.fastmcp import FastMCP
 
 # HackerOne API credentials (Basic Auth: username + token)
-H1_USERNAME = os.environ["H1_USERNAME"]
-H1_API_TOKEN = os.environ["H1_API_TOKEN"]
+H1_USERNAME = os.environ.get("H1_USERNAME", "")
+H1_API_TOKEN = os.environ.get("H1_API_TOKEN", "")
 H1_BASE_URL = "https://api.hackerone.com/v1"
 
 _DIR = os.path.dirname(os.path.abspath(__file__))
@@ -1197,5 +1197,8 @@ async def get_report_thread(report_id: str) -> str:
     return "\n".join(L)
 
 
-if __name__ == "__main__":
+def main():
     mcp.run()
+
+if __name__ == "__main__":
+    main()
